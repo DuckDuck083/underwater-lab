@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Below: Blackwater</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Deep Below game canvas"></canvas>
+
+  <div id="vignette"></div><div id="scanlines"></div>
+  <section id="menu" class="screen active home-screen">
+    <div class="home-brand">
+      <p class="eyebrow"><span class="status-dot"></span> BLACKWATER RESEARCH FACILITY</p>
+      <h1>DEEP<br><span>BELOW</span></h1>
+      <div class="blackwater-title">BLACKWATER</div>
+      <p class="lead">The ocean got in.<br>Something else got out.</p>
+    </div>
+    <div class="home-console">
+      <div class="console-head"><span>BW-09 // DIVE CONTROL</span><b>OFFLINE</b></div>
+      <nav class="home-actions">
+        <button id="newRun"><small>01</small><span>BEGIN DESCENT<em>Start a new expedition</em></span><i>›</i></button>
+        <button id="continueRun"><small>02</small><span>CONTINUE RUN<em id="continueStatus">No save data detected</em></span><i>›</i></button>
+        <button data-open="upgrades"><small>03</small><span>FIELD ARMORY<em>Permanent research upgrades</em></span><i>›</i></button>
+        <button data-open="settings"><small>04</small><span>SYSTEM SETTINGS<em>Audio and accessibility</em></span><i>›</i></button>
+      </nav>
+      <div class="console-foot"><span>DEPTH 8,914 M</span><span>PRESSURE CRITICAL</span></div>
+    </div>
+    <p class="version home-version">FACILITY BUILD 0.9.7 // CONNECTION UNSTABLE</p>
+  </section>
+
+  <section id="classSelect" class="panel screen">
+    <p class="eyebrow">PERSONNEL MANIFEST</p><h3>SELECT OPERATIVE</h3>
+    <div id="classCards" class="cards"></div>
+    <button data-back>RETURN</button>
+  </section>
+
+  <section id="settings" class="panel screen compact">
+    <h3>SETTINGS</h3>
+    <label>Master volume <input id="volume" type="range" min="0" max="1" step=".05"></label>
+    <label>Screen shake <input id="shake" type="checkbox"></label>
+    <label>Difficulty <select id="difficulty"><option>Survivor</option><option>Blackwater</option><option>Abyss</option></select></label>
+    <button id="saveSettings">APPLY</button><button data-back>RETURN</button>
+  </section>
+
+  <section id="upgrades" class="panel screen">
+    <p class="eyebrow">PERSISTENT ARMORY</p><h3>FIELD RESEARCH</h3>
+    <p>Research data: <strong id="research">0</strong></p><div id="upgradeList" class="upgrade-list"></div>
+    <button data-back>RETURN</button>
+  </section>
+
+  <section id="pause" class="panel screen compact">
+    <h3>PAUSED</h3><button id="resume">RESUME</button><button id="saveQuit">SAVE &amp; QUIT</button>
+  </section>
+
+  <aside id="hud" class="hidden">
+    <div class="bars">
+      <div><span>VITALS</span><i><b id="healthBar"></b></i><em id="healthText"></em></div>
+      <div><span>STAMINA</span><i><b id="staminaBar"></b></i></div>
+      <div><span>O₂</span><i><b id="oxygenBar"></b></i></div>
+    </div>
+    <div id="objectives"><strong>MISSION CHECKLIST</strong><div id="objectiveList"></div><div id="waypoint"></div></div>
+    <div class="ammo"><small id="weaponName"></small><strong id="ammo"></strong><span id="reserve"></span></div>
+    <div id="level">LV 1</div><div id="items"></div><div id="prompt"></div>
+    <div id="keyGuide">
+      <strong>FIELD CONTROLS</strong>
+      <div><kbd>WASD</kbd><span>MOVE</span></div><div><kbd>SHIFT</kbd><span>SPRINT</span></div>
+      <div><kbd>MOUSE</kbd><span>AIM / FIRE</span></div><div><kbd>R</kbd><span>RELOAD</span></div>
+      <div><kbd>E</kbd><span>INTERACT</span></div><div><kbd>Q</kbd><span>MEDKIT</span></div>
+      <div><kbd>1–8</kbd><span>WEAPONS</span></div><div><kbd>SPACE</kbd><span>REMOVE PARASITE</span></div>
+      <div><kbd>ESC</kbd><span>PAUSE</span></div>
+    </div>
+    <div id="bossHud" class="hidden"><span>THE LEVIATHAN</span><i><b id="bossBar"></b></i></div>
+  </aside>
+  <div id="toast"></div>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
